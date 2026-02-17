@@ -1,0 +1,82 @@
+
+.gradientBox {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    background: linear-gradient(90deg, #163556 0%, #6d8840 100%);
+    border-radius: 8px;
+    margin: 0 auto;
+    padding: 0 50px; /* تقليل البادينق من فوق وتحت */
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    color: white;
+    min-height: 200px; /* جعل المربع أنحف وأصغر */
+    margin-top: 0; /* تنزيله ليكون متداخل مع الهيرو بشكل بسيط */
+    z-index: 10;
+    direction: rtl;
+}
+
+/* الشعار في أقصى اليسار "لاصق" */
+.logoWatermark {
+    position: absolute;
+    left: -30px; /* جعل جزء منه كأنه خارج الحافة قليلاً أو لاصق جداً */
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.3;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 40px;
+}
+
+/* صورة مازن: تكبيرها وإلغاء البوكس */
+.imageContainer {
+    display: flex;
+    align-items: flex-end; /* لتبدو كأنها تخرج من أسفل البوكس قليلاً إذا أردت */
+}
+
+.presidentImg {
+    width: 280px; /* تكبير الصورة */
+    height: auto;
+    object-fit: cover;
+    /* إلغاء أي border أو padding هنا */
+}
+
+.textSide {
+    text-align: right;
+    flex: 1;
+}
+
+.presidentName {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.presidentTitle {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* الباترن الجانبي */
+.patternOverlay {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 30%;
+    height: 100%;
+    background-image: url('/pattern00.png');
+    background-repeat: no-repeat;
+    background-position: right center;
+    background-size: contain;
+    opacity: 0.15;
+    z-index: 1;
+}

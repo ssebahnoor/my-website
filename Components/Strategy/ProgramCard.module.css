@@ -1,0 +1,71 @@
+.cardBase {
+    transition: all 0.5s ease;
+    border-radius: 25px;
+    padding: 40px 25px;
+    height: 480px;
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+    direction: rtl;
+    position: relative;
+}
+
+/* الكارد غير النشط (الرمادي الصغير) */
+.inactiveCard {
+    background: #f8f9fa;
+    color: #adb5bd;
+    border: 1px solid #e9ecef;
+    transform: scale(0.85); /* أصغر قليلاً */
+    opacity: 0.6;
+}
+
+/* الكارد النشط (الكحلي الكبير - شكل الدرع) */
+.activeCard {
+    background: #1d3656; /* اللون الكحلي */
+    color: white;
+    transform: scale(1.05); /* أكبر قليلاً */
+    z-index: 10;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    /* شكل السهم/الدرع في الأسفل */
+    clip-path: polygon(0% 0%, 100% 0%, 100% 90%, 50% 100%, 0% 90%);
+}
+
+/* إضافة الحافة الخضراء الخلفية للكرت النشط */
+.activeCard::before {
+    content: "";
+    position: absolute;
+    top: -5px; left: -5px; right: -5px; bottom: -5px;
+    background: #6b8e4e; /* اللون الأخضر */
+    z-index: -1;
+    clip-path: polygon(0% 0%, 100% 0%, 100% 91%, 50% 100%, 0% 91%);
+    border-radius: 25px;
+}
+
+.title {
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: inherit;
+}
+
+.activeCard .title {
+    color: #6b8e4e; /* العنوان أخضر في الكرت الكحلي */
+}
+
+.content p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.list {
+    list-style: none;
+    padding: 0;
+    font-size: 0.85rem;
+}
+
+.list li::before {
+    content: "•";
+    margin-left: 8px;
+    color: #6b8e4e;
+}

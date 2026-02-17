@@ -1,0 +1,131 @@
+.heroContainer {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.bgImage {
+  object-fit: cover;
+  z-index: -1;
+}
+
+/* المربع الوسطي الشفاف */
+.centerCard {
+  position: absolute;
+  top: 55%; /* نزلناها شوي عشان النافبار */
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--overlay-dark); /* اللون الأزرق الغامق الشفاف */
+  padding: 3rem 5rem;
+  border-radius: 30px;
+  text-align: center;
+  color: white;
+  width: 60%;
+  max-width: 700px;
+  backdrop-filter: blur(5px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.mainTitle {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.subTitle {
+  font-size: 1.5rem;
+  font-weight: 300;
+  opacity: 0.9;
+  margin-bottom: 10px;
+}
+
+.author {
+  font-size: 1.2rem;
+  color: #ddd;
+}
+
+/* الشريط الجانبي الأيمن - سوشيال ميديا */
+.socialSidebar {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  background: white;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 15px 10px;
+  border-top-left-radius: 15px;
+  border-bottom-left-radius: 15px;
+  box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+}
+
+.socialIcon {
+  color: #6D8440;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.socialIcon:hover {
+  color: var(--primary-gold);
+}
+
+/* الشريط الجانبي الأيسر - قيمنا */
+.valuesTab {
+  position: absolute;
+  left: 0;
+  top: 60%;
+  background: white;
+  padding: 10px 20px;
+  border-top-right-radius: 20px;
+  border-bottom-right-radius: 20px;
+  font-weight: bold;
+  color: #6D8440;
+  box-shadow: 2px 0 10px rgba(5, 15, 58, 0.1);
+  cursor: pointer;
+}
+
+/* الأيقونات في الأسفل يسار */
+.bottomLeftIcons {
+  position: absolute;
+  bottom: 0px;
+  left: 0px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  z-index: 999;
+}
+
+.circleIcon {
+  width: 45px;
+  height: 45px;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  color: #6D8440;
+  cursor: pointer;
+ 
+}
+
+/* زر المساعدة أسفل يمين */
+.helpBtn {
+  position: absolute;
+  bottom: 30px;
+  right: 30px;
+  background: white;
+  padding: 8px 25px;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: bold;
+  box-shadow: 0 2px 10px #00000033;
+  color: #6D8440;
+  cursor: pointer;
+}

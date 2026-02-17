@@ -1,0 +1,144 @@
+.footer {
+  background-color: #163556; /* كحلي غامق */
+  color: white;
+  padding: 60px 40px 20px;
+  direction: rtl;
+  position: relative;
+  overflow: hidden;
+  font-family: sans-serif;
+}
+
+/* خلفية المبنى */
+.bgImage {
+  position: absolute;
+  bottom: 0; left: 0; width: 100%; height: 60%;
+  background-image: url('/building-outline.png'); /* تأكدي من الصورة */
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  background-size: cover;
+  opacity: 0.05; /* شفافية خفيفة جداً */
+  z-index: 0;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* --- القسم العلوي --- */
+.topSection {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 أعمدة متساوية */
+  gap: 30px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(255,255,255,0.1); /* خط فاصل خفيف */
+  margin-bottom: 20px;
+}
+
+.column h3 {
+  color: #6d8840; /* اللون الزيتي */
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+  position: relative;
+  padding-bottom: 10px;
+}
+
+.column h3::after {
+  content: ''; position: absolute; bottom: 0; right: 0;
+  width: 35px; height: 3px; background-color: #6d8840;
+}
+
+.column ul { list-style: none; padding: 0; }
+.column ul li { margin-bottom: 12px; }
+.column ul li a {
+  color: #ffffff; text-decoration: none; font-size: 0.9rem; transition: color 0.3s;
+}
+.column ul li a:hover { color: #6d8840; }
+
+.contactInfo p {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 10px; font-size: 0.9rem;
+}
+
+/* السوشيال ميديا */
+.socialWrapper {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.icon {
+  background-color: rgba(255,255,255,0.1); /* خلفية شفافة */
+  color: white;
+  width: 35px; height: 35px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.3s;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.icon:hover {
+  background-color: #6d8840; /* يصير زيتي لما تأشر عليه */
+  border-color: #6d8840;
+}
+
+/* --- القسم السفلي (المهم) --- */
+.bottomBar {
+  display: flex;
+  justify-content: space-between; /* يوزع العناصر (يمين - وسط - يسار) */
+  align-items: center;
+  padding-top: 10px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* 1. اليمين (شعار الغرفة) */
+.rightSide {
+  flex: 1; /* ياخذ مساحة */
+  display: flex;
+  justify-content: flex-start;
+}
+
+.mainLogo {
+  height: 60px; /* كبرت الشعار شوي */
+  width: auto;
+}
+
+/* 2. الوسط (الكلام) */
+.centerSide {
+  flex: 2; /* ياخذ مساحة أكبر للنص */
+  text-align: center;
+  color: #ffffff;
+  font-size: 0.85rem;
+}
+
+.subText {
+  font-size: 0.7rem; opacity: 0.6; margin-top: 5px;
+}
+
+/* 3. اليسار (الشعارات الثلاثة) */
+.leftSide {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end; /* يدف الشعارات لليسار */
+  align-items: center;
+  gap: 15px;
+}
+
+.leftSide img {
+  height: 35px; /* ارتفاع موحد للشعارات الصغيرة */
+  width: auto;
+  
+  opacity: 0.8;
+}
+
+/* تجاوب للجوال */
+@media (max-width: 768px) {
+  .topSection { grid-template-columns: 1fr; } /* عمود واحد */
+  .bottomBar { flex-direction: column; text-align: center; }
+  .rightSide, .leftSide { justify-content: center; }
+}

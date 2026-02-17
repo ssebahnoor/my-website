@@ -1,0 +1,159 @@
+.section {
+  padding: 60px 40px;
+  background-color: #fcfdfb;
+  direction: rtl;
+}
+
+/* --- الهيدر --- */
+.headerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #e5e7eb;
+  padding-bottom: 20px;
+  margin-bottom: 40px;
+}
+
+.titleBadge {
+  background-color: #3e5c6a; /* نفس لون الأخبار */
+  color: white;
+  padding: 10px 40px;
+  border-radius: 50px;
+  font-weight: 800;
+  font-size: 1.6rem;
+}
+
+.leftControls {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.moreLink {
+  color: #666;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+/* الأسهم (Gradient) */
+.arrowBtn {
+  background: radial-gradient(circle at 30% 30%, #163556, #6d8440);
+  color: white;
+  border: none;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  transition: transform 0.2s;
+}
+.arrowBtn:hover { transform: scale(1.1); }
+
+/* --- الكروت --- */
+.gridContainer {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.card {
+  width: 340px;
+  height: 500px;
+  border-radius: 25px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  background-color: #eee;
+}
+
+/* الصورة الخلفية */
+.cardBg {
+  width: 100%; height: 100%; object-fit: cover;
+  position: absolute; top: 0; left: 0; z-index: 0;
+}
+
+/* التظليل الأخضر (Overlay) */
+.greenOverlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  /* لون أخضر زيتي شفاف */
+  background: linear-gradient(to bottom, #6b7f3d99, #6b7f3d66);
+  z-index: 1;
+}
+
+/* مدة الدورة (فوق يمين) */
+.durationBadge {
+  position: absolute;
+  top: 25px; right: 25px;
+  z-index: 10;
+  color: white;
+  font-weight: 800;
+  font-size: 1.5rem;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+.durationBadge span {
+  font-size: 0.9rem; margin-right: 5px; font-weight: normal;
+}
+
+/* عنوان الدورة (في الوسط) */
+.courseTitle {
+  position: absolute;
+  top: 40%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  text-align: center;
+  color: white;
+  font-size: 1.6rem;
+  font-weight: 800;
+  z-index: 10;
+  line-height: 1.4;
+  text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+}
+
+/* --- المربع الأزرق السفلي --- */
+.blueInfoBox {
+  position: absolute;
+  bottom: 20px; left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  background-color: #163556; /* أزرق كحلي شفاف */
+  backdrop-filter: blur(5px);
+  padding: 15px;
+  border-radius: 15px;
+  z-index: 10;
+  color: white;
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* عمودين */
+  gap: 10px;
+  font-size: 0.8rem;
+  margin-bottom: 15px;
+}
+
+.infoItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: flex-start;
+}
+
+/* زر التفاصيل */
+.detailsBtn {
+  width: 100%;
+  background-color: white;
+  color: #163556;
+  border: none;
+  padding: 8px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.detailsBtn:hover { background-color: #f0f0f0; }

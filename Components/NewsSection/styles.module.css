@@ -1,0 +1,136 @@
+.section {
+  padding: 60px 40px;
+  background-color: #fcfdfb;
+  direction: rtl;
+}
+
+/* --- الهيدر --- */
+.headerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #e5e7eb;
+  padding-bottom: 20px;
+  margin-bottom: 40px;
+}
+
+.titleBadge {
+  background-color: #3e5c6a;
+  color: white;
+  padding: 8px 40px;
+  border-radius: 50px;
+  font-weight: 800;
+  font-size: 1.6rem;
+}
+
+.moreLink {
+  color: #666;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  order: 2; 
+}
+
+/* --- الشبكة (تم تعديل align-items لضمان تمدد الأعمدة) --- */
+.gridContainer {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 20px;
+  align-items: stretch; /* يضمن أن العمود اليمين واليسار لهما نفس الطول الكلي */
+}
+
+/* --- الأعمدة (تمت إضافة التعديل السحري للمحاذاة هنا) --- */
+.rightColumn, .leftColumn { 
+  display: flex; 
+  flex-direction: column; 
+  /* تم تغيير gap ليكون justify-content لضمان المحاذاة من الأسفل */
+  justify-content: space-between; 
+  height: 100%;
+}
+
+/* --- الكارد --- */
+.card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  background-color: #000;
+}
+
+.cardLarge { height: 320px; }
+.cardSmall { height: 200px; }
+
+/* الصورة */
+.image {
+  width: 100%; height: 100%; object-fit: cover;
+  position: absolute; top: 0; left: 0;
+  transition: transform 0.3s;
+  z-index: 0;
+}
+.card:hover .image { transform: scale(1.05); }
+
+/* --- التظليل (Overlay) --- */
+.overlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(to top, rgba(0,0,0,0.85) 10%, rgba(0,0,0,0.3) 50%, transparent 100%);
+  z-index: 1;
+}
+
+/* --- الشريط العلوي --- */
+.topBar {
+  position: relative; 
+  z-index: 10;
+  display: flex; 
+  justify-content: space-between; 
+  padding: 15px 20px;
+}
+
+.badgeBox {
+  background-color: #1a3c5e;
+  color: white;
+  padding: 6px 16px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+/* --- المحتوى السفلي --- */
+.bottomContent {
+  position: absolute; 
+  bottom: 0; 
+  width: 100%;
+  padding: 20px;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.titleText {
+  color: white;
+  font-weight: 800;
+  line-height: 1.5;
+  margin: 0;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+  max-width: 75%;
+}
+
+.largeText { font-size: 1.1rem; }
+.smallText { font-size: 0.95rem; }
+
+.moreBtn {
+  background-color: rgba(62, 92, 106, 0.9);
+  color: white;
+  border: none;
+  padding: 6px 18px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+}

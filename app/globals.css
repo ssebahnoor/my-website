@@ -1,0 +1,30 @@
+
+:root {
+  --primary-green: #6D8440; /* لون اخضر مقارب للشعار */
+  --overlay-dark: rgba(36, 56, 76, 0.85); /* لون المربع الشفاف الأزرق الغامق */
+  --glass-white: rgba(255, 255, 255, 0.75); /* لون النافبار الزجاجي */
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  overflow-x: hidden; /* لمنع ظهور شريط تمرير أفقي */
+  background-image: 
+  url('/pattern.png');
+  background-repeat: repeat;
+  background-size: 300px;
+  
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}

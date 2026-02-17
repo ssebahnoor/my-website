@@ -1,0 +1,125 @@
+.mainContainer { width: 100%; direction: rtl; background: #fff; }
+
+/* هذا السكشن هو بداية المنطقة البيضاء تحت الهيرو */
+.section { 
+    position: relative;
+    max-width: 1300px; 
+    margin: 0 auto; 
+    padding: 60px 20px; 
+    overflow: hidden; /* لمنع خروج الباترن عن الحدود */
+}
+
+/* إضافة الباترن الممتد على اليمين من بداية الأبيض للنهاية */
+.section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 350px; /* عرض الباترن الجانبي */
+    height: 100%;
+    background-image: url('/pattern0.png'); /* تأكدي أن الصورة بهذا الاسم في public */
+    background-repeat: no-repeat;
+    background-size: 100% 100%; /* ليمتد كقطعة واحدة من أعلى لأسفل */
+    /*opacity: 0.12;
+    z-index: 1; /* خلف المحتوى */
+    pointer-events: none;
+}
+
+/* نضمن أن كل المحتوى يظهر فوق الباترن بوضوح */
+.vmvGrid, .enablersBox, .pillarsWrapper, .programSection {
+    position: relative;
+    z-index: 2;
+}
+
+/* --- 1. الرؤية والرسالة والقيم --- */
+.vmvGrid { 
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 40px; 
+    margin-top: 100px; 
+    margin-bottom: 80px;
+}
+.vmvCard {
+    background: #fff; border: 2px solid #6d8440; border-radius: 25px;
+    padding: 60px 25px 30px; position: relative; text-align: right;
+    box-shadow: 0 15px 40px #16355126;
+}
+.vmvTitle { font-weight: bold; color: #6d8440; font-size: 1.8rem; margin: 0; }
+.titleLine { width: 60px; height: 3px; background: #6d8440; margin: 10px 0 15px auto; }
+.iconCircle {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: linear-gradient(135deg, #163551, #6d8440);
+    position: absolute; top: -40px; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 35px; box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* --- 2. الممكنات --- */
+.enablersBox {
+    background: #163551; border-radius: 40px; padding: 70px 40px;
+    margin: 100px 0; position: relative; overflow: hidden;
+}
+.enablersGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; position: relative; z-index: 2; }
+.enablerCard {
+    background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px);
+    border: 1.5px solid #6d8440; border-radius: 25px; padding: 40px 15px;
+    position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.3); color: #fff;
+}
+.enablerCircle {
+    position: absolute; top: -15px; right: -15px;
+    width: 45px; height: 45px; background: #6d8440;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+}
+
+/* --- 3. الركائز (الأكورديون) --- */
+.pillarsWrapper { display: flex; gap: 20px; height: 650px; margin-top: 50px; direction: rtl; }
+.pillarItem { position: relative; cursor: pointer; border-radius: 5px; overflow: hidden; transition: all 0.8s ease; display: flex; flex-direction: column; }
+.isCollapsed { flex: 0.4; background-color: #5c7fa3; }
+.collapsedHeader { height: 100%; display: flex; align-items: center; justify-content: center; }
+.collapsedHeader h3 { transform: rotate(-90deg); white-space: nowrap; color: white; font-size: 1.8rem; }
+.isExpanded { flex: 4; background-color: #163551; padding: 60px 50px; color: white; }
+
+.expandedHeader h3 { font-size: 2.5rem; font-weight: bold; margin-bottom: 10px; }
+.targetAudience { display: flex; align-items: center; gap: 10px; font-size: 1rem; color: #cbd5e1; }
+.descriptionText { font-size: 1.15rem; line-height: 1.8; margin: 30px 0; text-align: justify; }
+
+.goalsTable { width: 100%; max-width: 650px; }
+.goalRow { display: flex; border-bottom: 1px solid rgba(255,255,255,0.3); padding: 15px 0; }
+.goalLabel { flex: 1; display: flex; align-items: center; gap: 15px; }
+.goalLabel span { color: #6b8e4e; font-size: 2rem; font-weight: bold; }
+.goalValue { flex: 2; font-size: 1rem; display: flex; align-items: center; }
+
+.buildingOutline {
+    position: absolute; bottom: 0; left: 0; width: 100%; height: 180px;
+    background-image: url('/building-outline.png'); background-size: cover;
+    background-position: bottom; background-repeat: no-repeat; opacity: 0.3;
+}
+
+/* --- 4. البرامج (السلايدر) --- */
+.programSection { margin-top: 120px; padding-bottom: 120px; text-align: center; }
+.programSwiper { padding: 80px 0 !important; }
+
+:global(.swiper-slide) { transition: 0.6s ease; opacity: 0.2; transform: scale(0.8); display: flex; justify-content: center; }
+:global(.swiper-slide-active) { opacity: 1 !important; transform: scale(1.15) !important; z-index: 10; }
+
+.inactiveProgramCard { background: #eee; color: #999; border-radius: 30px; padding: 40px; width: 320px; height: 450px; text-align: right; }
+.inactiveProgramCard h3 { text-align: center; font-size: 1.2rem; margin-bottom: 15px; color: #6d8440; }
+
+.activeProgramWrapper { position: relative; width: 350px; height: 500px; display: flex; align-items: center; justify-content: center; }
+.greenShieldBack {
+    position: absolute; inset: -12px; background-color: #6b8e4e;
+    clip-path: polygon(0% 0%, 100% 0%, 100% 88%, 50% 100%, 0% 88%);
+    border-radius: 20px; z-index: 1;
+}
+.navyContentBox {
+    position: relative; width: 100%; height: 100%; background-color: #1d3656;
+    color: white; padding: 45px 25px; z-index: 2;
+    clip-path: polygon(0% 0%, 100% 0%, 100% 86%, 50% 100%, 0% 86%);
+    border-radius: 15px; text-align: right; overflow-y: auto;
+}
+.navyContentBox h3 { color: #6b8e4e; font-size: 1.4rem; font-weight: bold; text-align: center; margin-bottom: 20px; }
+
+.progIntro { font-size: 0.85rem; line-height: 1.5; margin-bottom: 15px; text-align: justify; }
+.detailsList { list-style: none; padding: 0; margin: 0; }
+.detailsList li { position: relative; padding-right: 20px; margin-bottom: 8px; font-size: 0.8rem; line-height: 1.4; }
+.detailsList li::before { content: ""; position: absolute; right: 0; top: 8px; width: 7px; height: 7px; background-color: #6b8e4e; border-radius: 50%; }

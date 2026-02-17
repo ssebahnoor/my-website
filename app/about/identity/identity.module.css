@@ -1,0 +1,260 @@
+.mainContainer { width: 100%; direction: rtl; background: #fff; position: relative; }
+
+/* 1. الباترن الممتد من البداية للنهاية على اليمين */
+.pageWrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.pageWrapper::before {
+    content: "";
+    position: absolute;
+    top: 0; right: 0;
+    width: 350px; height: 100%;
+    background-image: url('/pattern0.png');
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+   
+    z-index: 1;
+    pointer-events: none;
+}
+
+.content { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; padding: 60px 20px; }
+
+/* --- الجزء العلوي (النص والباب) --- */
+.introSection { display: flex; gap: 50px; align-items: flex-start; margin-bottom: 80px; }
+.textSide { flex: 1; text-align: right; }
+.textSide h2 { color: #1d3656; font-size: 2rem; margin-bottom: 20px; font-weight: bold; }
+.textSide p { color: #555; line-height: 1.8; font-size: 1.1rem; }
+
+.visualSide { flex: 1; position: relative; display: flex; flex-direction: column; align-items: center; }
+
+/* شكل الباب المقصوص */
+.doorShape {
+    width: 100%;
+    height: 400px;
+    background-image: url('/bg-door.png'); /* صورة الباب */
+    background-size: cover;
+    background-position: center;
+    /* هذا السطر يقص الصورة بنفس شكل الصورة التي أرفقتها */
+    clip-path: polygon(20% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 20%);
+    border-radius: 20px;
+    margin-bottom: -100px; /* تداخل مع بوكس الفيديو */
+}
+
+/* بوكس الفيديو */
+.videoBox {
+    width: 80%;
+    height: 250px;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    z-index: 5;
+    border: 1px solid #eee;
+}
+
+/* المستطيل الكحلي تحت الفيديو */
+.navyBar {
+    width: 80%;
+    background: #163556;
+    color: white;
+    padding: 15px;
+    border-radius: 0 0 20px 20px;
+    text-align: center;
+    margin-top: -10px;
+}
+
+/* --- قسم الشعارات (Grid) --- */
+.logoGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    margin: 100px 0;
+}
+
+.logoCard {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.logoCard:hover { box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+
+.imagePlaceholder {
+    width: 100%;
+    height: 120px;
+    background: #A2AEBC; /* خلفية رمادية للصور */
+    border-radius: 10px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+}
+
+.downloadBtn {
+    background: #6d8440;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 10px;
+}
+
+/* --- القسم السفلي (المبنى والتحميل) --- */
+.footerAssets {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    /*background-image: url('/building-outline.png'); /* خلفية المبنى أوتلاين */
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: left bottom;
+    padding: 40px 0;
+}
+
+.buildingImg { border-radius: 20px; flex: 1; }
+
+.downloadLinks { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+
+.fileLink {
+    border: 2px solid #1d3656;
+    border-radius: 10px;
+    padding: 25px;
+    text-align: center;
+    color: #1d3656;
+    font-weight: bold;
+    font-size: 1.4rem;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.fileLink:hover { background: #1d3656; color: white; }
+/* --- التعديلات الجديدة للقسم السفلي --- */
+
+/* الحاوية الأساسية للقسم السفلي */
+.footerAssets {
+    display: flex;
+    flex-direction: row; /* الصورة يمين والمستطيلات يسار */
+    align-items: center;
+    gap: 40px;
+    margin-top: 80px;
+    width: 100%;
+}
+
+.buildingImgSide {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.mainImg {
+    border-radius: 20px;
+    object-fit: cover;
+}
+
+.downloadLinksSide {
+    flex: 1.5;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* المستطيل اللي جواته المبنى السكتش (الخطوط) */
+.sketchLink {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fff;
+    border: 2px solid #1d3656;
+    border-radius: 12px;
+    height: 100px;
+    width: 100%;
+    color: #1d3656;
+    font-weight: bold;
+    font-size: 1.2rem;
+    text-decoration: none;
+    text-align: center;
+    position: relative; /* ضروري جداً */
+    overflow: hidden;
+    transition: 0.3s;
+    z-index: 1; /* يخلي الكلام فوق */
+}
+
+/* هذي الطبقة هي اللي بنحط فيها المبنى ونتحكم في شفافيته لوحده */
+.sketchLink::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('/building-b.png');
+    background-size: 100%;
+    background-repeat: no-repeat;
+    background-position: left bottom;
+    opacity: 0.15; /* هنا السر! 0.1 يعني شفاف جداً و 0.2 يعني أوضح شوي */
+    z-index: -1; /* يخلي المبنى خلف الكلام */
+}
+
+.sketchLink:hover {
+    background-color: #f9f9f9;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+/* الحاوية للمستطيلين تحت النص */
+.identityButtonsRow {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+    width: 100%;
+}
+
+/* تنسيق المستطيل الواحد */
+.sketchLinkSmall {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fff;
+    border: 1px solid #1d3656;
+    border-radius: 10px;
+    height: 80px;
+    padding: 10px;
+    color: #1d3656;
+    font-weight: bold;
+    font-size: 0.9rem;
+    text-decoration: none;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: 0.3s;
+    z-index: 1;
+}
+
+/* طبقة المبنى الشفاف داخل المستطيلات الصغيرة */
+.sketchLinkSmall::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('/building-b.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    opacity: 0.1; /* شفافية المبنى */
+    z-index: -1;
+}

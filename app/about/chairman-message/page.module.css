@@ -1,0 +1,23 @@
+.contentSection {
+    position: relative;
+    width: 100%;
+    background-color: #ffffff; /* بداية بياض الصفحة */
+    
+    /* هنا سحر الباترن */
+    background-image: url('/pattern0.png'); /* تأكد من مسار الصورة */
+    background-repeat: no-repeat;
+    background-position: right top; /* يبدأ من اليمين فوق (أول البياض) */
+    background-size: 50% auto; /* خليه يغطي نص العرض وينزل بطوله الطبيعي */
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 100px; /* مسافة تحت بعد نهاية النص */
+}
+
+.innerContainer {
+    width: 90%;
+    max-width: 1100px;
+    z-index: 2; /* عشان الكلام يكون فوق الباترن */
+    margin-top: 60px; /* المسافة اللي تنزل المربع تحت الهيرو */
+}

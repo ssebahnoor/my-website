@@ -1,0 +1,78 @@
+.section {
+  padding: 80px 40px;
+  background-color: #fcfdfb;
+  background-image: url('/pattern0.png'); /* الباترن الخلفي */
+  background-repeat: no-repeat;
+  background-position: right;
+  background-size: contain;
+  direction: rtl;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 أعمدة زي الصورة */
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.card {
+  position: relative;
+  height: 260px; /* حجم الكرت */
+  border-radius: 25px;
+  overflow: hidden;
+  /* القرادينت المتدرج من الكحلي للأخضر */
+  background: linear-gradient(135deg, #163556 10%, #6d8440 100% );
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-decoration: none; /* عشان الرابط ما يحط خط */
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-8px); /* حركة خفيفة عند الماوس */
+}
+
+/* طبقة شفافة تعطي عمق للون */
+.cardOverlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: radial-gradient(circle at center, rgba(255,255,255,0.1) 0%, transparent 70%);
+}
+
+.content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin: 5px 0;
+  text-align: center;
+}
+
+.detailsLink {
+  font-size: 0.9rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0.9;
+}
+
+/* تجاوب للجوال */
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .grid { grid-template-columns: 1fr; }
+}

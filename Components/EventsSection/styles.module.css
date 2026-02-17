@@ -1,0 +1,217 @@
+/* الحاوية الرئيسية */
+.section {
+  padding: 60px 40px; /* مسافات جانبية */
+  background-color: #f9fbf7; /* خلفية الصفحة */
+  direction: rtl;
+}
+
+/* --- الهيدر (العنوان يمين + التبويبات يسار) --- */
+.headerRow {
+  display: flex;
+  justify-content: space-between; /* يباعد بينهم */
+  align-items: flex-end; /* يحاذيهم من تحت */
+  border-bottom: 2px solid #e5e7eb; /* الخط الفاصل الطويل */
+  padding-bottom: 20px;
+  margin-bottom: 40px;
+  flex-wrap: wrap; /* عشان الجوال */
+  gap: 20px;
+}
+
+/* مجموعة العنوان والمزيد */
+.titleGroup {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.titleBadge {
+  background-color: #3e5c6a; /* لون العنوان */
+  color: white;
+  padding: 10px 35px;
+  border-radius: 50px;
+  font-weight: 800;
+  font-size: 1.6rem;
+}
+
+.moreLink {
+  color: #6b7280;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* --- التبويبات (البوكسات الثلاثة) --- */
+.tabsWrapper {
+  display: flex;
+  gap: 15px;
+}
+
+.dateTab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 110px;
+  height: 110px;
+  border-radius: 25px; /* حواف ناعمة */
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  color: white; /* النص أبيض */
+}
+
+.dateTab:hover {
+  transform: translateY(-5px);
+}
+
+/* التبويب النشط (Gradient) */
+.activeTab {
+  background: linear-gradient(135deg, #163551 0%, #6d8440 100%);
+  border: 2px solid #3e5c6a;
+}
+
+/* التبويب غير المتاح (رمادي) */
+.inactiveTab {
+  background-color: #d1d5db; /* رمادي فاتح */
+  color: #888; /* نص رمادي غامق */
+}
+
+/* نصوص داخل التبويب */
+.dateLabel { font-size: 0.8rem; margin-bottom: 5px; font-weight: bold; }
+.dateValue { font-size: 1.4rem; font-weight: 900; line-height: 1; margin-bottom: 5px;}
+.dateMonth { font-size: 0.9rem; }
+
+
+/* --- منطقة الكروت والأسهم --- */
+.carouselWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+}
+
+/* شبكة الكروت */
+.cardsGrid {
+  display: flex;
+  gap: 25px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* --- تصميم الكارد (البوستر) --- */
+.card {
+  width: 320px;
+  height: 500px; /* طويل */
+  border-radius: 25px;
+  overflow: hidden;
+  position: relative;
+  
+  /* أهم نقطة: الصورة تغطي الكارد */
+  background-size: cover;
+  background-position: top center;
+  
+  box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* يدفع المحتوى لتحت */
+  transition: transform 0.3s;
+}
+
+.card:hover { transform: translateY(-8px); }
+
+/* طبقة تظليل خفيفة فوق الصورة */
+.overlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(to bottom, transparent 50%, rgba(255,255,255,0.8) 100%);
+  z-index: 1;
+}
+
+/* شارة التاريخ (الدمعة/الدرع) */
+.dateBadge {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background-color: #8da66c; /* زيتي */
+  width: 55px;
+  height: 65px;
+  /* شكل الدرع/الدمعة */
+  border-radius: 0 0 30px 30px; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  z-index: 10;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* الشريط الصغير فوق التاريخ */
+.dateBadge::before {
+  content: ''; position: absolute; top: -5px; width: 100%; height: 10px;
+  background-color: #6d8440; z-index: -1;
+}
+
+.month { font-size: 0.7rem; font-weight: bold; text-transform: uppercase; }
+.day { font-size: 1.6rem; font-weight: 800; line-height: 1; }
+
+/* البوكس الأبيض السفلي */
+.bottomBox {
+  position: relative;
+  z-index: 5;
+  background: rgba(255, 255, 255, 0.9); /* أبيض شبه شفاف */
+  backdrop-filter: blur(8px);
+  margin: 15px; /* مسافة من الحواف عشان يبان كأنه عايم */
+  padding: 20px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.bottomText {
+  color: #163551;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 15px;
+  line-height: 1.5;
+}
+
+/* أيقونات الفوتر */
+.iconsRow {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  border-top: 1px solid #eee;
+  padding-top: 10px;
+}
+
+.iconItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: #163551;
+}
+
+/* الأسهم (Gradient) */
+.arrow {
+  background: radial-gradient(circle at 30% 30%, #6d8440, #163551); /* لون متدرج */
+  color: white;
+  border: none;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  transition: transform 0.2s;
+  z-index: 10;
+}
+.arrow:hover { transform: scale(1.1); }

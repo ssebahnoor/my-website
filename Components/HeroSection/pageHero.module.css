@@ -1,0 +1,35 @@
+.pageHero {
+    position: relative;
+    height: 70vh; /* زدنا الارتفاع بشكل كبير */
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-size: cover;
+    background-position: center; /* سنتر الصورة */
+    background-repeat: no-repeat;
+}
+
+/* الطبقة الغامقة فوق الصورة عشان النص يوضح */
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.glassBox {
+    position: relative;
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.15); /* شكل زجاجي */
+    backdrop-filter: blur(10px);
+    padding: 20px 60px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.glassBox h1 {
+    color: white;
+    font-size: 2.5rem;
+    margin: 0;
+    font-weight: bold;
+}

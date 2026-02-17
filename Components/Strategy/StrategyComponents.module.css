@@ -1,0 +1,83 @@
+.vmvCard {
+    background: #fff;
+    border: 2px solid #6b8e4e; /* الحواف الخضراء */
+    border-radius: 20px;
+    padding: 60px 25px 30px; /* زيادة البادينق العلوي عشان الدائرة ما تغطي العنوان */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 280px;
+    /* الظل (Shadow) الناعم */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); 
+    transition: transform 0.3s ease;
+}
+
+.vmvCard:hover {
+    transform: translateY(-5px); /* حركة بسيطة عند التأشير */
+}
+
+/* الدائرة في المنتصف بالضبط (نصها داخل ونصها خارج) */
+.iconCircle {
+    width: 75px;
+    height: 75px;
+    background: linear-gradient(135deg, #1d3656, #2d5a88); /* تدرج كحلي فخم */
+    border-radius: 50%;
+    position: absolute;
+    top: -37.5px; /* نصف طول الدائرة بالسالب */
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 32px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    z-index: 10;
+}
+
+.cardContent {
+    width: 100%;
+    text-align: right;
+    direction: rtl;
+}
+
+.cardTitle {
+    color: #6b8e4e; /* اللون الأخضر للعنوان */
+    font-size: 1.6rem;
+    font-weight: bold;
+    margin: 0;
+}
+
+/* الخط الصغير تحت العنوان */
+.titleLine {
+    width: 50px;
+    height: 2px;
+    background-color: #ddd; /* لون الخط رمادي خفيف نفس الصورة */
+    margin: 10px 0 15px auto; /* يمين تماماً */
+}
+
+.cardDescription {
+    color: #1d3656;
+    line-height: 1.8;
+    font-size: 1.05rem;
+}
+
+/* لو الوصف عبارة عن قائمة (مثل القيم) */
+.cardDescription ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.cardDescription li {
+    position: relative;
+    padding-right: 15px;
+    margin-bottom: 8px;
+}
+
+.cardDescription li::before {
+    content: "•";
+    position: absolute;
+    right: 0;
+    color: #6b8e4e;
+}

@@ -1,0 +1,52 @@
+.pageWrapper {
+    position: relative;
+    width: 100%;
+    background-color: #fff;
+    overflow-x: hidden;
+}
+
+.wavePattern {
+    position: absolute;
+    top: 0px; /* يبدأ مع بداية البياض */
+    right: 0;
+    width: 500px;
+    height: 100%;
+    background-image: url('/pattern0.png');
+    background-repeat: no-repeat; /* يتكرر لنهاية الصفحة */
+    background-position: right center;
+    background-size: 100% 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.gridSection {
+    position: relative;
+    z-index: 2;
+    padding: 80px 0;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+}
+
+.topMember {
+    max-width: 350px;
+    margin: 0 auto 60px auto; /* العضو الأول في المنتصف */
+}
+
+.membersGrid {
+    display: grid;
+    /* 2 في كل سطر مثل الصورة */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px;
+}
+
+/* للموبايل يظهر واحد في كل سطر */
+@media (max-width: 768px) {
+    .membersGrid {
+        grid-template-columns: 1fr;
+    }
+}

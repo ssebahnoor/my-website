@@ -1,0 +1,11 @@
+{
+  "navbar": {
+    "about": "About Chamber",
+    "services": "Our Services",
+    "identity": "Chamber Identity"
+  },
+  "hero": {
+    "title": "Business Gate",
+    "subtitle": "The journey of rising towards leadership"
+  }
+}

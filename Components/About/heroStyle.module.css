@@ -1,0 +1,38 @@
+.heroSection {
+  position: relative;
+  height: 60vh; /* ارتفاع مناسب */
+  width: 100%;
+  background-image: url('/building-about.jpg'); 
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.overlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(152, 170, 189, 0.5);
+   /* أزرق كحلي شفاف */
+  z-index: 1;
+}
+
+.titleBox {
+  position: relative;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.15); /* زجاجي */
+  backdrop-filter: blur(8px);
+  padding: 15px 70px;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.title {
+  color: white;
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin: 0;
+  text-align: center;
+}

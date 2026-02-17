@@ -1,0 +1,94 @@
+.mainWrapper {
+    position: relative;
+    width: 100%;
+    background-color: #fff;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* الباترن الموجي الممتد من البداية للنهاية خلف الكلام */
+.wavePattern {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 280px;
+    height: 100%;
+    background-image: url('/pattern0.png');
+    background-repeat: no-repeat;
+    background-position: right top;
+    background-size: 100% 100%;
+    z-index: 1; /* طبقة خلفية */
+    pointer-events: none;
+}
+
+.contentContainer {
+    position: relative;
+    z-index: 2; /* ليكون فوق الباترن */
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+/* برواز السنة */
+.yearSection {
+    position: relative;
+    border: 2px solid #163551; /* لون الكحلي الخاص بالغرفة */
+    border-radius: 10px;
+    padding: 60px 40px 40px 40px;
+    margin-bottom: 80px;
+}
+
+/* رقم السنة في منتصف الخط العلوي */
+.yearLabel {
+    position: absolute;
+    top: -25px; /* ليرتفع فوق الخط */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #fff; /* خلفية بيضاء لقص الخط */
+    padding: 0 30px;
+    font-size: 3rem;
+    font-weight: bold;
+    color: #6d8440; /* اللون الأخضر للسنة */
+}
+
+/* تنسيق الجائزة الواحدة */
+.awardItem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 50px;
+    direction: rtl;
+}
+
+.awardText {
+    flex: 1;
+    text-align: right;
+}
+
+.awardText h4 {
+    color: #6d8440; /* لون ذهبي خفيف للعنوان الجانبي */
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+
+.awardText p {
+    color: #163551;
+    line-height: 1.8;
+    font-size: 1rem;
+}
+
+.awardImage {
+    width: 160px;      /* العرض اللي اخترته */
+    height: 160px;     /* لازم نثبت الطول كمان عشان يصير مربع */
+    position: relative; /* ضروري عشان الصورة تملأ المكان صح */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;    /* عشان النص ما يضغط الصورة ويصغرها */
+}
+
+/* أضف هذا السطر الجديد تحتها */
+.awardImage img {
+    object-fit: contain !important; /* هذا اللي يخلي الصورة "تتوسط" المربع بدون ما تتمط */
+}
